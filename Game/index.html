@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unicorn Game</title>
+    <style>
+        html, body {
+    overflow: hidden;
+}
+#gameArea {
+    display: none;
+}
+
+#loginScreen {
+    text-align: center;
+}
+
+#playerName {
+    padding: 10px;
+    font-size: 20px;
+}
+
+#leaderboard {
+    margin-top: 20px;
+}
+        #controls {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+h2{
+     font-family: "Phetsarath OT";
+    font-size: 20px;
+}
+button{
+    touch-action: manipulation;
+    background-color: brown;
+    color: rgb(68, 255, 0);
+    font-family: "Phetsarath OT";
+    font-size: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+#controls button {
+    font-size: 30px;
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 10px;
+}
+        body {
+            touch-action: none;
+            background-image: url("mon.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            height: 100vh;
+        }
+        
+        h1{
+            font-family: "Phetsarath OT";
+            color: aqua;
+            margin: 20px;
+        }
+
+        /* พื้นที่เกม */
+        #gameArea {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            background: #b3ffb3;
+            border: 5px solid #008000;
+            overflow: hidden;
+        }
+
+        #Unicorn {
+            position: absolute;
+            font-size: 25px;
+            top: 100px;
+            left: 100px;
+        }
+
+        #jai {
+            position: absolute;
+            font-size: 25px;
+            top: 200px;
+            left: 200px;
+        }
+
+        #scoreboard {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 20px;
+            color: black;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>ຮອດ 20 ມີລາງວັນສຸດພິເສດ</h1>
+    <div id="gameArea">
+        <div id="scoreboard">Score: <span id="score">0</span></div>
+        <span id="Unicorn">🦄</span>
+        <span id="jai">💖</span>
+    </div>
+<div id="controls">
+
+    <div class="dpad">
+        <button onclick="move('up')">⬆️</button>
+
+        <div class="middle">
+            <button onclick="move('left')">⬅️</button>
+            <button onclick="move('down')">⬇️</button>
+            <button onclick="move('right')">➡️</button>
+        </div>
+
+    </div>
+
+
+</div>
+    <script src="game.js"></script>
+    <div>
+        <div id="loginScreen">
+
+    <h2>🎮 ໃສ່ຊື່ກ່ອນຄາບບ</h2>
+
+    <input type="text" id="playerName" placeholder="Your Name">
+
+    <br><br>
+
+    <!-- 📷 อัปโหลดรูป -->
+    <input type="file" id="profilePic" accept="image/">
+
+    <br><br>
+
+    <button onclick="startGame()">ເລີ່ມເກມ</button>
+
+    <div id="leaderboard">
+        <h3>🏆 Top Players</h3>
+        <ol id="topList"></ol>
+    </div>
+
+</div>
+    </div>
+</body>
+
+</html>
